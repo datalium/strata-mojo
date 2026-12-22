@@ -1,0 +1,30 @@
+name: Something in the engine is wrong
+description: A test fails, the engine does something its docs or Rust's engine don't, or it writes what Strata's schemas don't allow.
+labels: [bug]
+body:
+    - type: markdown
+      attributes:
+          value: |
+              This engine is an experimental preview, not covered by Strata's 1.x stability promise. For a bug in the Rust or .NET engines, please open it in [datalium/strata](https://github.com/datalium/strata/issues/new/choose).
+    - type: textarea
+      id: what
+      attributes:
+          label: What happened?
+          description: What you ran (a small program, or the test), what you expected, and what you got. Paste the output.
+          render: text
+      validations:
+          required: true
+    - type: input
+      id: version
+      attributes:
+          label: Engine version
+          description: The tag you use (`v0.6.0`), or the commit.
+      validations:
+          required: true
+    - type: input
+      id: env
+      attributes:
+          label: Environment
+          description: Your OS (Linux, macOS, or WSL with its distribution), and `pixi run mojo --version`.
+      validations:
+          required: true
