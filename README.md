@@ -1,8 +1,10 @@
-# strata-mojo-preview
+# strata-mojo
 
 Experimental Mojo engine for [Datalium Strata](https://github.com/datalium/strata), the type-safe agentic AI orchestration framework. It builds and checks state graphs, then runs them durably, writing the same checkpoints as the Rust and .NET engines and the `strata` CLI.
 
-> **Private preview, not supported.** This isn't covered by Strata's 1.x stability promise, and anything here may change. When it is ready, it moves to a clean public repository, `strata-mojo`.
+> **Experimental preview, not supported.** This isn't covered by Strata's 1.x stability promise, and its API may change in any version. What doesn't change is the wire format: it reads and writes exactly what Strata's schemas say.
+
+Runnable examples, the Mojo twins of the Rust and .NET demos, are in [strata-mojo-demos](https://github.com/datalium/strata-mojo-demos).
 
 ## Where it stands
 
@@ -143,6 +145,11 @@ In VS Code on Windows, open the folder from WSL (`code .` in the Ubuntu terminal
 | `tests/` | One program per file. Mojo 1.3 has no `mojo test`, so each file's `main()` runs its `test_*` functions with `TestSuite` |
 | `schema/` | Strata's JSON Schemas and shared fixtures, copied from one tag |
 | `scripts/` | `test.sh` (runs the tests), `sync-schema.sh` (copies `schema/` from Strata) |
+| `.github/` | CI (`pixi run format` and `pixi run test`, on Linux and on macOS), issue and PR templates |
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md): the rules the engine follows, and how to sign your commits. Report a security issue privately, as [SECURITY.md](SECURITY.md) says.
 
 ## License
 

@@ -1,8 +1,8 @@
 # Changelog
 
-What changed in each version of strata-mojo-preview, newest first.
+What changed in each version of strata-mojo, newest first.
 
-This is a private preview. It isn't covered by Strata's 1.x stability promise, and any version may change its API. What doesn't change is the wire format: everything it reads and writes follows Strata's schemas (`schema/`, copied from one Strata tag). Each entry ends with the formats that version writes and reads.
+This is an experimental preview. It isn't covered by Strata's 1.x stability promise, and any version may change its API. What doesn't change is the wire format: everything it reads and writes follows Strata's schemas (`schema/`, copied from one Strata tag). Each entry ends with the formats that version writes and reads.
 
 ## 0.6.0 (2026-12-22)
 
