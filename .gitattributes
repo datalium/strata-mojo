@@ -1,0 +1,12 @@
+# Auto detect text files and perform LF normalization
+* text=auto
+
+# Mojo sources and shell scripts stay LF, whatever the Git settings of the machine that checks them out.
+*.mojo text eol=lf
+*.sh text eol=lf
+
+# schema/ is copied byte for byte from datalium/strata (schema/SOURCE.md): never convert it.
+schema/** -text
+
+# pixi's lock file is generated: don't try to merge it, and fold it away in diffs on GitHub.
+pixi.lock merge=binary linguist-language=YAML linguist-generated=true

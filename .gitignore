@@ -1,0 +1,13 @@
+# pixi environments (this repo keeps them outside the tree with detached-environments, but not every machine does)
+.pixi/
+
+# Build output
+build/
+*.mojopkg
+
+# Claude Code's notes for one machine
+CLAUDE.local.md
+
+# Editors and OS
+.DS_Store
+.idea/

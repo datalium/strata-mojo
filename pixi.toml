@@ -1,0 +1,19 @@
+[workspace]
+name = "strata-mojo"
+version = "0.6.0"
+description = "Experimental Mojo engine for Datalium Strata"
+authors = ["Datalium <strata@datalium.com>"]
+license = "Apache-2.0"
+channels = ["https://conda.modular.com/max", "conda-forge"]
+# Mojo runs on Linux x86-64 and ARM64, and macOS on Apple silicon. Not on Windows (use WSL) or Intel Macs.
+platforms = ["linux-64", "linux-aarch64", "osx-arm64"]
+
+[tasks]
+test = "bash scripts/test.sh"
+format = "mojo format strata tests"
+
+[dependencies]
+# Pinned to one Mojo minor version: its standard library isn't stable between minors.
+mojo = ">=1.3.0,<1.4"
+# The SQLite C library the SQLite stores load at run time (strata/sqlite.mojo). RETURNING needs 3.35.
+libsqlite = ">=3.35"
