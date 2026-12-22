@@ -4,7 +4,7 @@ Guidance for Claude Code when working in this repository.
 
 ## What this is
 
-An experimental Mojo engine for Datalium Strata (github.com/datalium/strata, checked out beside this repo as `../strata`). It is an experimental preview: not covered by Strata's 1.x promise, and not under Strata's strict-parity rule. The README says where it stands and what comes next.
+An experimental Mojo engine for Datalium Strata (github.com/datalium/strata, checked out beside this repo as `../strata`). It is an experimental preview: not covered by Strata's 1.x promise, and not under Strata's strict-parity rule. The README says where it stands, in one line per feature, and what comes next; `docs/features.md` says what each feature does and doesn't do yet. A new feature gets a line in both.
 
 ## Running things
 
