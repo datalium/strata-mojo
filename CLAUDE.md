@@ -10,7 +10,7 @@ An experimental Mojo engine for Datalium Strata (github.com/datalium/strata, che
 
 Mojo runs only on Linux and Apple-silicon macOS; on Windows it runs in WSL. Each machine's own setup (which WSL distribution, where the checkout is, how to call into it) goes in `CLAUDE.local.md`, which git ignores.
 
-- `pixi run test`: every `tests/test_*.mojo`; `pixi run test tests/test_json.mojo` for one file.
+- `pixi run test`: every `tests/test_*.mojo`; `pixi run test tests/test_json.mojo` for one file. It builds each file and runs the binary, never `mojo run`: a thread the engine gave up on can outlive `main`, and `mojo run` frees the code under it at exit, which segfaults after every test passed (seen on CI's Linux runners, not on a fast machine).
 - `pixi run format`: `mojo format strata tests`. Run it before finishing a change.
 - The SQLite store loads SQLite's C library from the pixi environment (`libsqlite` in `pixi.toml`, found through `$CONDA_PREFIX`, which `pixi run` sets), or from the file `STRATA_SQLITE_LIBRARY` names.
 - `tests/test_sqlite_interop.mojo` reads the files Strata's cross-engine test writes, when `STRATA_INTEROP_DIR` names their directory; its doc string has the commands.

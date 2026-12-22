@@ -119,6 +119,7 @@ Mojo (1.3 as 1.2) can keep a function in a list only if it captures nothing, so 
 - **`schema/` is never edited here.** Change it in Strata, then run `scripts/sync-schema.sh <path-to-strata> <tag>`.
 - **Not under the strict-parity rule.** Strata's features don't wait for this engine, and this engine catches up in its own time.
 - **Concurrency sits behind one internal layer.** Mojo's own `async` is still unstable (Mojo 1.3), so a parallel group's branches start on POSIX threads (`strata/_threads.mojo`), and a streaming run on one of its own, writing to a bounded channel (`strata/_channel.mojo`). Libraries such as fp_mojo can be tried behind that layer, and no library's type appears in the public API.
+- **Build a program that gives up on work, rather than `mojo run` it.** A branch or an attempt the engine gave up on (a timeout, a cancellation, a group whose join was met) keeps its thread until its handler returns. If the program ends first, `mojo run` frees the compiled code under that thread and the program crashes as it exits, after its work is done (Mojo 1.3). A program built with `mojo build` exits cleanly; `scripts/test.sh` builds each test for this reason.
 
 ## Getting started
 
