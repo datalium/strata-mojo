@@ -23,6 +23,7 @@ pixi run test      # every test; or: pixi run test tests/test_json.mojo
 - **A port keeps Rust's behaviour.** Where a module ports Rust code, its docs name the Rust file and the Strata version, its checks run in Rust's order with Rust's messages, and its tests take their expected results from Rust's own tests.
 - **Every behaviour comes with a test** in `tests/`.
 - **`from strata import ...` is the API.** A new public name is re-exported from `strata/__init__.mojo`. A name only the engine uses starts with `_`, and so does a module only the engine uses.
+- **Mojo has rough edges.** [docs/mojo-notes.md](docs/mojo-notes.md) lists what Mojo 1.3 can't do and how the engine works around it: read it before you change the engine, and add to it what your change teaches.
 - **Mojo is pinned to one minor version.** Its standard library isn't stable between minors, so moving to a new one is its own change, with every test passing.
 
 ## Pull requests
