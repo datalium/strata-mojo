@@ -140,7 +140,7 @@ In VS Code on Windows, open the folder from WSL (`code .` in the Ubuntu terminal
 | Path | What it holds |
 |:--|:--|
 | `strata/` | The engine, a Mojo package: import from `strata` itself, whose `__init__.mojo` re-exports every public name. A name or module that starts with `_` is the engine's own |
-| `docs/` | `features.md`: what the engine does, feature by feature |
+| `docs/` | `features.md`: what the engine does, feature by feature. `mojo-notes.md`: what Mojo 1.3 can't do, and how the engine works around it |
 | `tests/` | One program per file. Mojo 1.3 has no `mojo test`, so each file's `main()` runs its `test_*` functions with `TestSuite` |
 | `schema/` | Strata's JSON Schemas and shared fixtures, copied from one tag |
 | `scripts/` | `test.sh` (runs the tests), `sync-schema.sh` (copies `schema/` from Strata) |
