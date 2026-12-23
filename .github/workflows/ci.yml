@@ -1,14 +1,21 @@
 # Checks the format and runs every test, on Linux and on macOS with Apple silicon: the two
 # systems Mojo runs on (Windows runs it in WSL, which is Linux).
 #
-# Only pull requests run it: the ruleset merges one only when it is up to date with main and the
-# checks passed, so main gets exactly what was tested, and a run on main would repeat it.
-# Each run keeps Mojo's build cache for the PR's next push or re-run: Mojo caches each function it
-# compiles, so with it a change recompiles only what it touched.
+# - A pull request runs the checks, unoptimized (-O0, as `cargo test` builds), and skips the build
+#   when it changes only docs: the checks still report, so the ruleset can merge it.
+# - The ruleset merges a pull request only when it is up to date with main and its checks passed,
+#   so a push to main runs no tests. It builds them, to refresh Mojo's build cache, which pull
+#   requests restore: Mojo caches each function it compiles, so a change recompiles only what it
+#   touched.
+# - Once a week, the tests run optimized (-O3), for what only an optimized build shows.
 name: CI
 
 on:
   pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 4 * * 1' # Mondays, 04:00 UTC
   workflow_dispatch:
 
 permissions:
@@ -18,9 +25,14 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  # -O3 on the weekly run, -O0 otherwise.
+  STRATA_MOJO_OPT: ${{ github.event_name == 'schedule' && '3' || '0' }}
+
 jobs:
   engine:
     name: Engine on ${{ matrix.name }}
+    if: github.event_name != 'push'
     strategy:
       fail-fast: false
       matrix:
@@ -35,24 +47,91 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # A pull request that changes only docs needs no build: Markdown, docs/, the license and
+      # GitHub's templates.
+      - name: What changed
+        id: changes
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" != pull_request ]; then
+            echo "code=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git fetch --quiet --no-tags --depth=1 origin "$BASE"
+          code=$(git diff --name-only "$BASE" HEAD \
+            | grep -v -E '(^|/)[^/]*\.md$|^docs/|^LICENSE$|^\.github/(ISSUE_TEMPLATE/|PULL_REQUEST_TEMPLATE\.md$|CODEOWNERS$)' \
+            || true)
+          if [ -n "$code" ]; then
+            echo "code=true" >> "$GITHUB_OUTPUT"
+            echo "Changed besides docs:"; echo "$code"
+          else
+            echo "code=false" >> "$GITHUB_OUTPUT"
+            echo "Only docs changed: no build needed."
+          fi
+
       # Mojo 1.3 and SQLite, as pixi.toml and pixi.lock pin them.
+      - uses: prefix-dev/setup-pixi@d1af373bdf6d2a003fc7eb787cdc422fc85ab0aa # v0.11.4
+        if: steps.changes.outputs.code == 'true'
+        with:
+          pixi-version: v0.87.0
+          locked: true
+          cache: true
+
+      # Mojo's build cache: from main's last push, or this PR's last run.
+      - uses: actions/cache@v4
+        if: steps.changes.outputs.code == 'true'
+        with:
+          path: .pixi/envs/default/share/max/cache/.mojo_cache
+          key: mojo-${{ runner.os }}-O${{ env.STRATA_MOJO_OPT }}-${{ hashFiles('pixi.lock') }}-${{ github.sha }}
+          restore-keys: mojo-${{ runner.os }}-O${{ env.STRATA_MOJO_OPT }}-${{ hashFiles('pixi.lock') }}-
+
+      - name: Format
+        if: steps.changes.outputs.code == 'true'
+        run: |
+          pixi run format
+          git diff --exit-code
+
+      - name: Test
+        if: steps.changes.outputs.code == 'true'
+        run: pixi run test
+
+  cache:
+    name: Build cache on ${{ matrix.name }}
+    if: github.event_name == 'push'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Linux
+            os: ubuntu-latest
+          - name: macOS
+            os: macos-latest
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+
+    steps:
+      - uses: actions/checkout@v4
+
       - uses: prefix-dev/setup-pixi@d1af373bdf6d2a003fc7eb787cdc422fc85ab0aa # v0.11.4
         with:
           pixi-version: v0.87.0
           locked: true
           cache: true
 
-      # Mojo's build cache, from this PR's last run.
       - uses: actions/cache@v4
         with:
           path: .pixi/envs/default/share/max/cache/.mojo_cache
-          key: mojo-${{ runner.os }}-${{ hashFiles('pixi.lock') }}-${{ github.sha }}
-          restore-keys: mojo-${{ runner.os }}-${{ hashFiles('pixi.lock') }}-
+          key: mojo-${{ runner.os }}-O${{ env.STRATA_MOJO_OPT }}-${{ hashFiles('pixi.lock') }}-${{ github.sha }}
+          restore-keys: mojo-${{ runner.os }}-O${{ env.STRATA_MOJO_OPT }}-${{ hashFiles('pixi.lock') }}-
 
-      - name: Format
+      # The cache keeps what every past version compiled. Past 2 GB, start it again from empty.
+      - name: Trim the cache
         run: |
-          pixi run format
-          git diff --exit-code
+          cache=.pixi/envs/default/share/max/cache/.mojo_cache
+          size=$(du -sm "$cache" 2>/dev/null | cut -f1)
+          echo "Mojo's build cache: ${size:-0} MB"
+          if [ "${size:-0}" -gt 2048 ]; then rm -rf "$cache"; fi
 
-      - name: Test
-        run: pixi run test
+      - name: Build every test
+        run: pixi run test --build-only
