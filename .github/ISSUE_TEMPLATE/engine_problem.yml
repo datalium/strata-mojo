@@ -5,7 +5,7 @@ body:
     - type: markdown
       attributes:
           value: |
-              This engine is an experimental preview, not covered by Strata's 1.x stability promise. For a bug in the Rust or .NET engines, please open it in [datalium/strata](https://github.com/datalium/strata/issues/new/choose).
+              This engine is experimental, not covered by Strata's 1.x stability promise. For a bug in the Rust or .NET engines, please open it in [datalium/strata](https://github.com/datalium/strata/issues/new/choose).
     - type: textarea
       id: what
       attributes:

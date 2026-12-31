@@ -2,7 +2,7 @@
 
 Experimental Mojo engine for [Datalium Strata](https://github.com/datalium/strata), the type-safe agentic AI orchestration framework. It builds and checks state graphs, then runs them durably, writing the same checkpoints as the Rust and .NET engines and the `strata` CLI.
 
-> **Experimental preview, not supported.** This isn't covered by Strata's 1.x stability promise, and its API may change in any version. What doesn't change is the wire format: it reads and writes exactly what Strata's schemas say.
+> **Experimental, not supported.** This isn't covered by Strata's 1.x stability promise, and its API may change in any version. What doesn't change is the wire format: it reads and writes exactly what Strata's schemas say.
 
 Runnable examples, the Mojo twins of the Rust and .NET demos, are in [strata-mojo-demos](https://github.com/datalium/strata-mojo-demos).
 

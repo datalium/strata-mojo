@@ -1,6 +1,6 @@
 # Contributing to the Mojo engine
 
-Thanks for helping. This is an experimental Mojo engine for [Datalium Strata](https://github.com/datalium/strata), and an experimental preview: it isn't covered by Strata's 1.x stability promise, and its API may change in any version. Bugs and feature requests for Strata's Rust and .NET engines go to [datalium/strata](https://github.com/datalium/strata/issues). For anything bigger than a fix, open an issue first so we can agree on it.
+Thanks for helping. This is an experimental Mojo engine for [Datalium Strata](https://github.com/datalium/strata), and it's experimental: it isn't covered by Strata's 1.x stability promise, and its API may change in any version. Bugs and feature requests for Strata's Rust and .NET engines go to [datalium/strata](https://github.com/datalium/strata/issues). For anything bigger than a fix, open an issue first so we can agree on it.
 
 ## What you need
 
