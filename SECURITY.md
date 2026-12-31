@@ -1,6 +1,6 @@
 # Security Policy
 
-This is an experimental Mojo engine for [Datalium Strata](https://github.com/datalium/strata), an experimental preview that isn't covered by Strata's 1.x stability promise. It isn't meant for production yet.
+This is an experimental Mojo engine for [Datalium Strata](https://github.com/datalium/strata), not covered by Strata's 1.x stability promise. It isn't meant for production yet.
 
 **Please don't report a security issue in a public issue, discussion or pull request.**
 
